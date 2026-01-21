@@ -184,8 +184,9 @@ StatusType Huntech::force_join(int forcingSquadId, int forcedSquadId) {
     if (powGroup1>powGroup2) {
         group1->data->merge(group2->data);
         try {
-            if (m_hunterGroups.removeNode(group2)==true && changeTheGroup(forcingSquadId,pastAuraGroup1)==true
-                && m_sortedGroups.removeNode(group2Sorted)==true)
+            bool flag2=m_sortedGroups.removeNode(group2Sorted);
+            bool flag=changeTheGroup(forcingSquadId,pastAuraGroup1);
+            if (m_hunterGroups.removeNode(group2)==true && flag==true && flag2==true)
                 return StatusType::SUCCESS;
             else
                 return StatusType::FAILURE;

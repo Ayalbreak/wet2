@@ -8,14 +8,14 @@ class hunterGroup {
   int m_groupExp;
   int m_groupAura;
   int m_size;
-  bool isWorking;
   shared_ptr<Hunter> m_root;
   NenAbility m_nenAbilitysum;
   
   public:
-  explicit hunterGroup(int id):m_id(id),m_groupExp(0),m_groupAura(0),m_size(0),isWorking(true),m_root(nullptr),
+  explicit hunterGroup(int id):m_id(id),m_groupExp(0),m_groupAura(0),m_size(0),m_root(nullptr),
   m_nenAbilitysum(NenAbility ()){}
   ~hunterGroup()=default;
+  void setParent(shared_ptr<Hunter> root);
   bool addHunter(shared_ptr<Hunter> hunter);
   int getAura() const;
   int getExp() const;

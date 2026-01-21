@@ -17,6 +17,10 @@ bool hunterGroup::addHunter(std::shared_ptr<Hunter> hunter) {
 NenAbility hunterGroup::getNenAbility() const {
     return m_nenAbilitysum;
 }
+void hunterGroup::setParent(shared_ptr<Hunter> root) {
+    m_root = root;
+}
+
 int hunterGroup::getAura() const {
     return m_groupAura;
 }
@@ -29,7 +33,7 @@ bool hunterGroup::merge(shared_ptr<hunterGroup> other) {
     m_groupExp+=other->getExp();
     other->m_root->setHunterFight(other->m_root->getHunterFight()-m_root->getHunterFight());
     other->m_root->setParentHunter(m_root);
-    other->m_root->setNenAbilityGroup(m_root->getNenAbilityGroup());
+    other->m_root->setNenAbilityGroup(m_nenAbilitysum);
 
     m_nenAbilitysum+=other->m_nenAbilitysum;
     m_size+=other->m_size;
@@ -46,9 +50,7 @@ bool hunterGroup::operator<(const hunterGroup& other) const  { return m_id < oth
 int hunterGroup::getSize() const {
     return m_size;
 }
-bool hunterGroup::getSit() const {
-    return isWorking;
-}
+
 void hunterGroup::setExp(int exp) {
     m_groupExp = exp;
 }
