@@ -7,11 +7,11 @@ shared_ptr<Hunter> Dynamic_array::search(const Hunter &data) {
     return temp->data;
 }
 bool Dynamic_array::insert(const shared_ptr<Hunter> &data) {//false לא הוספנו
-    if (search(*data) != nullptr) {
+    if (arr[hash(data->getHunterId())].search(data->getHunterId()) != nullptr) {
         return false;
     }
     try {
-        arr[hash(data.get()->getHunterId())].add(data);
+        arr[hash(data->getHunterId())].add(data);
         n++;
     }
     catch (...) {
@@ -21,7 +21,9 @@ bool Dynamic_array::insert(const shared_ptr<Hunter> &data) {//false לא הוס�
     return true;
 }
 
-int Dynamic_array::hash(const int &id) {
+int Dynamic_array::hash( int id)const {
+    while (id<0)
+        id+=100;
     return id % k;
 }
 bool Dynamic_array::convert() {//true if the convert succed or no need, else false

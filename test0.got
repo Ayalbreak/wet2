@@ -1,0 +1,43 @@
+addSquad: SUCCESS
+addSquad: SUCCESS
+addSquad: SUCCESS
+addSquad: SUCCESS
+addSquad: SUCCESS
+addSquad: SUCCESS
+addSquad: SUCCESS
+addSquad: SUCCESS
+addSquad: SUCCESS
+addSquad: SUCCESS
+addHunter: SUCCESS
+addHunter: SUCCESS
+addHunter: SUCCESS
+addHunter: SUCCESS
+addHunter: SUCCESS
+addHunter: SUCCESS
+addHunter: SUCCESS
+addHunter: FAILURE
+squadDuel: FAILURE
+forceJoin: SUCCESS
+addHunter: SUCCESS
+forceJoin: FAILURE
+addSquad: FAILURE
+addHunter: SUCCESS
+removeSquad: FAILURE
+addHunter: SUCCESS
+getIthCollectiveAuraSquad: FAILURE
+addHunter: SUCCESS
+addSquad: FAILURE
+squadDuel: SUCCESS, 1
+getIthCollectiveAuraSquad: SUCCESS, 10
+getPartialNenAbility: SUCCESS, Enhancer:1, Emitter:0, Transmuter:0, Conjurer:0, Manipulator:0, Specialist:0
+addSquad: SUCCESS
+addHunter: SUCCESS
+squadDuel: SUCCESS, 3
+addSquad: FAILURE
+squadDuel: FAILURE
+addHunter: SUCCESS
+addHunter: SUCCESS
+getIthCollectiveAuraSquad: SUCCESS, 10
+squadDuel: SUCCESS, 3
+getHunterFightsNumber: SUCCESS, 9
+addSquad: FAILURE

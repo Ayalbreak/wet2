@@ -30,8 +30,13 @@ int main()
 
     // Read and execute all commands from input
     string op;
+    int n=0;
     while (cin >> op)
     {
+      if(n==35)
+        n++;
+      else
+        n++;
         if (!op.compare("addSquad")) {
             cin >> d1;
             print(op, obj->add_squad(d1));

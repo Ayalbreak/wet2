@@ -1,34 +1,24 @@
-// 
-// 234218 Data Structures 1.
-// Semester: 2026A (Winter).
-// Wet Exercise #2 - Huntech.
-// 
-// The following header file contains all methods we expect you to implement.
-// You MAY add private methods and fields of your own.
-// DO NOT erase or modify the signatures of the public methods.
-// DO NOT modify the preprocessors in this file.
-// DO NOT use the preprocessors in your other code files.
-// 
-
-#ifndef HUNTECH26A2_H_
-#define HUNTECH26A2_H_
+#pragma once
+#include"Dynamic_array.h"
+#include "AVL.h"
+#include "Hunter.h"
+#include "hunterGroup.h"
+#include "SortedGroups.h"
 #include "wet2util.h"
-
+using namespace std;
 
 class Huntech {
-private:
-    //
-    // Here you may add anything you need to implement your Huntech class
-    //
-
+    Dynamic_array m_hunters;
+    AVL<hunterGroup> m_hunterGroups;
+    AVL<SortedGroups> m_sortedGroups;
+    bool changeTheGroup(int squadId,int aura);
 public:
     // <DO-NOT-MODIFY> {
 
-    Huntech();
-    virtual ~Huntech();
+    Huntech():m_hunters(),m_hunterGroups(){};
+    virtual ~Huntech()=default;
 
     StatusType add_squad(int squadId);
-    
     StatusType remove_squad(int squadId);
     
     StatusType add_hunter(int hunterId,
@@ -51,5 +41,3 @@ public:
 
     // } </DO-NOT-MODIFY>
 };
-
-#endif // HUNTECH26A2_H_

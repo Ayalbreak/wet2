@@ -54,7 +54,7 @@ class Dynamic_array {
     Chain<Hunter> * arr;
     int k;
     int n;
-    int hash(const int &k);
+    int hash(int id) const ;
     bool convert();
     public:
     Dynamic_array() : arr(nullptr), k(100), n(0) {

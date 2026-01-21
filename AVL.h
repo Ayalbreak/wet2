@@ -1,53 +1,97 @@
 #pragma once
 #include <memory>
+#include <bits/streambuf_iterator.h>
 using namespace std;
 static int deletedNodes=0;
 enum  Key {Left, Right
 };
 template<class T>
-
-struct Node {
+struct NodeTree {
    shared_ptr<T> data;
     int hv;
-    Node* parent;
-    Node * left;
-    Node * right;
-    explicit Node(const shared_ptr<T>& data):data(data),hv(0),parent(nullptr),left(nullptr),right(nullptr){}
-    ~Node()=default;
+    int size;
+    NodeTree* parent;
+    NodeTree * left;
+    NodeTree * right;
+    explicit NodeTree(const shared_ptr<T>& data):data(data),hv(0),size(1),parent(nullptr),left(nullptr),right(nullptr){}
+    ~NodeTree()=default;
 };
 template<class T>
 class AVL {
-    void changeHeight(Node<T>* node);
-    bool insert_aux(Node<T>* node,const shared_ptr<T>& data);
-    void connect(Node<T>* node,const shared_ptr<T>& data,const Key & key);
-    bool Isbalance(Node<T>* node) const;
-    void fixBalance(Node<T>* node);
-    int balanceF(Node<T>* node) const;
-    Node<T>* find_aux(Node<T>* node,const T& data)const;
-    Node<T>* findNode(Node<T>* node, const T& data);
-    void del(Node<T>* node);
-    Node<T>* findSuccessor(Node<T>* target);
+    void changeHeight(NodeTree<T>* node);
+    bool insert_aux(NodeTree<T>* node,const shared_ptr<T>& data);
+    void connect(NodeTree<T>* node,const shared_ptr<T>& data,const Key & key);
+    bool Isbalance(NodeTree<T>* node) const;
+    void fixBalance(NodeTree<T>* node);
+    int balanceF(NodeTree<T>* node) const;
+    NodeTree<T>* find_aux(NodeTree<T>* node,const T& data)const;
+    NodeTree<T>* findNode(NodeTree<T>* node, const T& data);
+    void del(NodeTree<T>* node);
+    NodeTree<T>* findSuccessor(NodeTree<T>* target);
+    int findRank_aux(const T& data,NodeTree<T> * root,int rank)const ;
+    NodeTree<T> * getDatabyRank_aux(NodeTree<T> * root,int rank)const;
 public:
-    Node<T> * root;
+    NodeTree<T> * root;
     AVL():root(nullptr){}
-    void LL(Node<T>* node);
-    void RL(Node<T>* node);
-    void RR(Node<T>* node);
-    void LR(Node<T>* node);
+    void LL(NodeTree<T>* node);
+    void RL(NodeTree<T>* node);
+    void RR(NodeTree<T>* node);
+    void LR(NodeTree<T>* node);
     bool insert(const shared_ptr<T>& data);
-    Node<T>* find(const T& data)const;
-    bool removeNode(Node<T>* node);
-    int inorder(Node<T>* node,int& index, shared_ptr<T>* array, int maxSize);
-    void set_new_root(Node<T>* new_root);
+    NodeTree<T>* find(const T& data)const;
+    bool removeNode(NodeTree<T>* node);
+    int inorder(NodeTree<T>* node,int& index, shared_ptr<T>* array, int maxSize);
+    void set_new_root(NodeTree<T>* new_root);
+    int findRank(const T& data) const ;
+     NodeTree<T> * getDatabyRank(int rank);
     ~AVL();
 };
+//getRank and FindRank
+template<class T>
+NodeTree<T> *AVL<T>::getDatabyRank(int rank) {
+    return getDatabyRank_aux(root,rank);
+}
+template<class T>
+NodeTree<T> *AVL<T>::getDatabyRank_aux(NodeTree<T> * root,int rank) const {
+    if (root == nullptr)
+        return nullptr;
+    int sons=1;
+    if (root->left != nullptr)
+        sons+=root->left->size;
+    if (rank+1 ==sons)
+        return root;
+    if (rank+1 > sons)
+        return getDatabyRank_aux(root->right,rank-sons);
+    else
+        return getDatabyRank_aux(root->left,rank);
+}
+
+template<class T>
+int AVL<T>::findRank(const T& data) const  {
+    return findRank_aux(data,root,0);
+}
+template<class T>
+int AVL<T>::findRank_aux(const T & data,NodeTree<T> *root,int rank) const {
+    if (!root) return -1;
+    if (data== *(root->data)) {
+        if (root->left==nullptr)
+            return rank;
+        return rank+root->left->size;
+    }
+    if (data>*(root->data)){
+        if (root->left==nullptr)
+            return findRank_aux(data,root->right,rank+1);
+        return findRank_aux(data,root->right,rank+1+root->left->size);
+    }
+        return findRank_aux(data,root->left,rank);
+}
 //Rotation part
 template<class T>
-void AVL<T>:: LL(Node<T> * node) {
-    Node<T>* cR = node;//current Root
-    Node<T>* RLS=node->left;//ROOT LEFT SON
-    Node<T>* RF=node->parent;//ROOT FATHER
-    Node<T>* RSRLS=RLS->right;//RIGHT SON ROOT LEFT SON
+void AVL<T>:: LL(NodeTree<T> * node) {
+    NodeTree<T>* cR = node;//current Root
+    NodeTree<T>* RLS=node->left;//ROOT LEFT SON
+    NodeTree<T>* RF=node->parent;//ROOT FATHER
+    NodeTree<T>* RSRLS=RLS->right;//RIGHT SON ROOT LEFT SON
     //switching
     node->parent=RLS;
     RLS->right=node;
@@ -70,13 +114,13 @@ void AVL<T>:: LL(Node<T> * node) {
     changeHeight(RLS);
 }
 template<class T>
-void AVL<T>::RL(Node<T> * node) {
+void AVL<T>::RL(NodeTree<T> * node) {
     //setup vars
-    Node <T>* LRRS=node->right->left;//left ROOT RIGHT SON
-    Node <T>* RF=node->parent;//ROOT FATHER
-    Node <T>* LLRRS=LRRS->left;//left left ROOT RIGHT SON
-    Node <T>* RLRRS=LRRS->right;//right left ROOT RIGHT SON
-    Node <T>* RRS=node->right;//right node son
+    NodeTree <T>* LRRS=node->right->left;//left ROOT RIGHT SON
+    NodeTree <T>* RF=node->parent;//ROOT FATHER
+    NodeTree <T>* LLRRS=LRRS->left;//left left ROOT RIGHT SON
+    NodeTree <T>* RLRRS=LRRS->right;//right left ROOT RIGHT SON
+    NodeTree <T>* RRS=node->right;//right node son
     //change locations:
     RRS->left=RLRRS;
     node->right=LLRRS;
@@ -105,10 +149,10 @@ void AVL<T>::RL(Node<T> * node) {
     changeHeight(LLRRS);
 }
 template<class T>
-void AVL<T>:: RR(Node<T> * node) {
-    Node<T>* RRS=node->right;//ROOT RIGHT SON
-    Node<T>* RF=node->parent;//ROOT FATHER
-    Node<T>* LSRRS= nullptr;//LEFT SON ROOT RIGHT SON
+void AVL<T>:: RR(NodeTree<T> * node) {
+    NodeTree<T>* RRS=node->right;//ROOT RIGHT SON
+    NodeTree<T>* RF=node->parent;//ROOT FATHER
+    NodeTree<T>* LSRRS= nullptr;//LEFT SON ROOT RIGHT SON
     if (RRS!=nullptr)
         LSRRS=RRS->left;
     //switching
@@ -134,41 +178,45 @@ void AVL<T>:: RR(Node<T> * node) {
 
 }
 template<class T>
-void AVL<T>:: LR(Node<T> * node) {
-    Node<T>* RLS = node->left;//ROOT LEFT SON
+void AVL<T>:: LR(NodeTree<T> * node) {
+    NodeTree<T>* RLS = node->left;//ROOT LEFT SON
 
     RR(RLS);
     LL(node);
 }
 template<class T>
-void AVL<T>::changeHeight(Node<T>* node) {
+void AVL<T>::changeHeight(NodeTree<T>* node) {
     if (node == nullptr)
         return;
     if (node->left!=nullptr && node->right!=nullptr) {
         node->hv = 1 + max(node->left->hv, node->right->hv);
+        node->size=node->left->size+node->right->size+1;
         return;
     }
     if (node->left!=nullptr && node->right==nullptr) {
         node->hv =1+node->left->hv;
+        node->size=node->left->size+1;
         return;
     }
     if (node->right==nullptr && node->left==nullptr) {
         node->hv = 0;
+        node->size=1;
         return;
     }
     node->hv = 1 + node->right->hv;
+    node->size=1+node->right->size;
 }
 //insert and remove part
 template<class T>
 bool AVL<T>::insert(const shared_ptr<T>&data) {
     if (this->root == nullptr && data!= nullptr) {
-        this->root = new Node<T>(data);
+        this->root = new NodeTree<T>(data);
         return true;
     }
     return insert_aux(this->root,data);
 }
 template<class T>
-bool  AVL<T>::insert_aux(Node<T> *node,const shared_ptr<T>& data) {
+bool  AVL<T>::insert_aux(NodeTree<T> *node,const shared_ptr<T>& data) {
     if (node==nullptr || data == nullptr || node->data== nullptr || *node->data==*data)
         return false;
     bool flag=true;
@@ -198,8 +246,8 @@ bool  AVL<T>::insert_aux(Node<T> *node,const shared_ptr<T>& data) {
     return true;
 }
 template<class T>
-void AVL<T>::connect(Node<T> *node,const shared_ptr<T> &data, const Key &key) {
-    Node<T>* newNode = new Node<T>(data);
+void AVL<T>::connect(NodeTree<T> *node,const shared_ptr<T> &data, const Key &key) {
+    NodeTree<T>* newNode = new NodeTree<T>(data);
     newNode->parent=node;
     if (Left==key)
         node->left=newNode;
@@ -207,14 +255,14 @@ void AVL<T>::connect(Node<T> *node,const shared_ptr<T> &data, const Key &key) {
         node->right=newNode;
 }
 template<class T>
-bool AVL<T>::Isbalance(Node<T> *node) const {
+bool AVL<T>::Isbalance(NodeTree<T> *node) const {
     int balance=balanceF(node);
     if (balance>1||balance<-1)
         return false;
     return true;
 }
 template<class T>
-void AVL<T>::fixBalance(Node<T> *node) {
+void AVL<T>::fixBalance(NodeTree<T> *node) {
     int Lb=balanceF(node->left);
     int Rb=balanceF(node->right);
     int balance=balanceF(node);
@@ -229,7 +277,7 @@ void AVL<T>::fixBalance(Node<T> *node) {
     changeHeight(node);
 }
 template<class T>
-int AVL<T>::balanceF(Node<T> * node)const {
+int AVL<T>::balanceF(NodeTree<T> * node)const {
     if (node==nullptr)
         return 0;
     int Rh=0;
@@ -245,11 +293,11 @@ int AVL<T>::balanceF(Node<T> * node)const {
 
 //find part:
 template<class T>
-Node<T>* AVL<T>::find(const T &data) const {
+NodeTree<T>* AVL<T>::find(const T &data) const {
   return  find_aux(this->root,data);
 }
 template<class T>
-Node<T>* AVL<T>::find_aux(Node<T> *node,const T& data)const{
+NodeTree<T>* AVL<T>::find_aux(NodeTree<T> *node,const T& data)const{
     if (node==nullptr)
         return nullptr;
     if (*(node->data)==data)
@@ -267,7 +315,7 @@ AVL<T>::~AVL() {
         del(root);
 }
 template<class T>
-void AVL<T>::del(Node<T> *node) {
+void AVL<T>::del(NodeTree<T> *node) {
     if (node == nullptr)
         return;
     if (node->left!=nullptr)
@@ -281,19 +329,19 @@ void AVL<T>::del(Node<T> *node) {
 }
 
 template<class T>
-Node<T>* AVL<T>::findSuccessor(Node<T> *target) {
+NodeTree<T>* AVL<T>::findSuccessor(NodeTree<T> *target) {
     if(!root || !target){
         return nullptr;
     }
     // Case 1: Right subtree exists — successor is leftmost node in right subtree
     if (target->right) {
-        Node<T>* curr = target->right;
+        NodeTree<T>* curr = target->right;
         while (curr->left)
             curr = curr->left;
         return curr;
     }
     // Case 2: No right subtree — go up to the first ancestor where target is in left subtree
-    Node<T>* ancestor = target->parent;
+    NodeTree<T>* ancestor = target->parent;
     while (ancestor && ancestor->right == target) {
         target = ancestor;
         ancestor = ancestor->parent;
@@ -302,7 +350,7 @@ Node<T>* AVL<T>::findSuccessor(Node<T> *target) {
 }
 
 template<class T>
-Node<T>* AVL<T>::findNode(Node<T>* node, const T& data) {
+NodeTree<T>* AVL<T>::findNode(NodeTree<T>* node, const T& data) {
     if(!node){
         return nullptr;
     }
@@ -316,20 +364,20 @@ Node<T>* AVL<T>::findNode(Node<T>* node, const T& data) {
 }
 
 template<class T>
-bool AVL<T>::removeNode(Node<T>* node) {
+bool AVL<T>::removeNode(NodeTree<T>* node) {
     if(!root || !node){
         return false;
     }
     if(node->left  && node->right){
-        Node<T>* successor = findSuccessor(node);
+        NodeTree<T>* successor = findSuccessor(node);
         if(!successor || node == successor){
             return false;
         }
         std::swap(node->data,successor->data);
         node = successor;
     }
-    Node<T>* child = (node->left) ? node->left : node->right;
-    Node<T>* parent = node->parent;
+    NodeTree<T>* child = (node->left) ? node->left : node->right;
+    NodeTree<T>* parent = node->parent;
     if (!parent) {
         root = child;
         if (child)

@@ -49,15 +49,29 @@ cmake_ninja_workdir = C$:/Users/ayakb/OneDrive/Desktop/DS_wet2_Winter_2026_01/cm
 
 build cmake_object_order_depends_target_DS_wet2_Winter_2026_01: phony || .
 
-build CMakeFiles/DS_wet2_Winter_2026_01.dir/tests/Dynamic_array.cpp.obj: CXX_COMPILER__DS_wet2_Winter_2026_01_unscanned_Debug C$:/Users/ayakb/OneDrive/Desktop/DS_wet2_Winter_2026_01/tests/Dynamic_array.cpp || cmake_object_order_depends_target_DS_wet2_Winter_2026_01
-  DEP_FILE = CMakeFiles\DS_wet2_Winter_2026_01.dir\tests\Dynamic_array.cpp.obj.d
+build CMakeFiles/DS_wet2_Winter_2026_01.dir/Huntech26a2.cpp.obj: CXX_COMPILER__DS_wet2_Winter_2026_01_unscanned_Debug C$:/Users/ayakb/OneDrive/Desktop/DS_wet2_Winter_2026_01/Huntech26a2.cpp || cmake_object_order_depends_target_DS_wet2_Winter_2026_01
+  DEP_FILE = CMakeFiles\DS_wet2_Winter_2026_01.dir\Huntech26a2.cpp.obj.d
   FLAGS = -g -std=gnu++14 -fdiagnostics-color=always
   INCLUDES = -IC:/Users/ayakb/OneDrive/Desktop/DS_wet2_Winter_2026_01/. -IC:/Users/ayakb/OneDrive/Desktop/DS_wet2_Winter_2026_01/tests
   OBJECT_DIR = CMakeFiles\DS_wet2_Winter_2026_01.dir
-  OBJECT_FILE_DIR = CMakeFiles\DS_wet2_Winter_2026_01.dir\tests
+  OBJECT_FILE_DIR = CMakeFiles\DS_wet2_Winter_2026_01.dir
 
-build CMakeFiles/DS_wet2_Winter_2026_01.dir/Huntech26a2.cpp.obj: CXX_COMPILER__DS_wet2_Winter_2026_01_unscanned_Debug C$:/Users/ayakb/OneDrive/Desktop/DS_wet2_Winter_2026_01/Huntech26a2.cpp || cmake_object_order_depends_target_DS_wet2_Winter_2026_01
-  DEP_FILE = CMakeFiles\DS_wet2_Winter_2026_01.dir\Huntech26a2.cpp.obj.d
+build CMakeFiles/DS_wet2_Winter_2026_01.dir/Dynamic_array.cpp.obj: CXX_COMPILER__DS_wet2_Winter_2026_01_unscanned_Debug C$:/Users/ayakb/OneDrive/Desktop/DS_wet2_Winter_2026_01/Dynamic_array.cpp || cmake_object_order_depends_target_DS_wet2_Winter_2026_01
+  DEP_FILE = CMakeFiles\DS_wet2_Winter_2026_01.dir\Dynamic_array.cpp.obj.d
+  FLAGS = -g -std=gnu++14 -fdiagnostics-color=always
+  INCLUDES = -IC:/Users/ayakb/OneDrive/Desktop/DS_wet2_Winter_2026_01/. -IC:/Users/ayakb/OneDrive/Desktop/DS_wet2_Winter_2026_01/tests
+  OBJECT_DIR = CMakeFiles\DS_wet2_Winter_2026_01.dir
+  OBJECT_FILE_DIR = CMakeFiles\DS_wet2_Winter_2026_01.dir
+
+build CMakeFiles/DS_wet2_Winter_2026_01.dir/Hunter.cpp.obj: CXX_COMPILER__DS_wet2_Winter_2026_01_unscanned_Debug C$:/Users/ayakb/OneDrive/Desktop/DS_wet2_Winter_2026_01/Hunter.cpp || cmake_object_order_depends_target_DS_wet2_Winter_2026_01
+  DEP_FILE = CMakeFiles\DS_wet2_Winter_2026_01.dir\Hunter.cpp.obj.d
+  FLAGS = -g -std=gnu++14 -fdiagnostics-color=always
+  INCLUDES = -IC:/Users/ayakb/OneDrive/Desktop/DS_wet2_Winter_2026_01/. -IC:/Users/ayakb/OneDrive/Desktop/DS_wet2_Winter_2026_01/tests
+  OBJECT_DIR = CMakeFiles\DS_wet2_Winter_2026_01.dir
+  OBJECT_FILE_DIR = CMakeFiles\DS_wet2_Winter_2026_01.dir
+
+build CMakeFiles/DS_wet2_Winter_2026_01.dir/tests.cpp.obj: CXX_COMPILER__DS_wet2_Winter_2026_01_unscanned_Debug C$:/Users/ayakb/OneDrive/Desktop/DS_wet2_Winter_2026_01/tests.cpp || cmake_object_order_depends_target_DS_wet2_Winter_2026_01
+  DEP_FILE = CMakeFiles\DS_wet2_Winter_2026_01.dir\tests.cpp.obj.d
   FLAGS = -g -std=gnu++14 -fdiagnostics-color=always
   INCLUDES = -IC:/Users/ayakb/OneDrive/Desktop/DS_wet2_Winter_2026_01/. -IC:/Users/ayakb/OneDrive/Desktop/DS_wet2_Winter_2026_01/tests
   OBJECT_DIR = CMakeFiles\DS_wet2_Winter_2026_01.dir
@@ -70,8 +84,15 @@ build CMakeFiles/DS_wet2_Winter_2026_01.dir/main26a2.cpp.obj: CXX_COMPILER__DS_w
   OBJECT_DIR = CMakeFiles\DS_wet2_Winter_2026_01.dir
   OBJECT_FILE_DIR = CMakeFiles\DS_wet2_Winter_2026_01.dir
 
-build CMakeFiles/DS_wet2_Winter_2026_01.dir/AVL.cpp.obj: CXX_COMPILER__DS_wet2_Winter_2026_01_unscanned_Debug C$:/Users/ayakb/OneDrive/Desktop/DS_wet2_Winter_2026_01/AVL.cpp || cmake_object_order_depends_target_DS_wet2_Winter_2026_01
-  DEP_FILE = CMakeFiles\DS_wet2_Winter_2026_01.dir\AVL.cpp.obj.d
+build CMakeFiles/DS_wet2_Winter_2026_01.dir/hunterGroup.cpp.obj: CXX_COMPILER__DS_wet2_Winter_2026_01_unscanned_Debug C$:/Users/ayakb/OneDrive/Desktop/DS_wet2_Winter_2026_01/hunterGroup.cpp || cmake_object_order_depends_target_DS_wet2_Winter_2026_01
+  DEP_FILE = CMakeFiles\DS_wet2_Winter_2026_01.dir\hunterGroup.cpp.obj.d
+  FLAGS = -g -std=gnu++14 -fdiagnostics-color=always
+  INCLUDES = -IC:/Users/ayakb/OneDrive/Desktop/DS_wet2_Winter_2026_01/. -IC:/Users/ayakb/OneDrive/Desktop/DS_wet2_Winter_2026_01/tests
+  OBJECT_DIR = CMakeFiles\DS_wet2_Winter_2026_01.dir
+  OBJECT_FILE_DIR = CMakeFiles\DS_wet2_Winter_2026_01.dir
+
+build CMakeFiles/DS_wet2_Winter_2026_01.dir/SortedGroups.cpp.obj: CXX_COMPILER__DS_wet2_Winter_2026_01_unscanned_Debug C$:/Users/ayakb/OneDrive/Desktop/DS_wet2_Winter_2026_01/SortedGroups.cpp || cmake_object_order_depends_target_DS_wet2_Winter_2026_01
+  DEP_FILE = CMakeFiles\DS_wet2_Winter_2026_01.dir\SortedGroups.cpp.obj.d
   FLAGS = -g -std=gnu++14 -fdiagnostics-color=always
   INCLUDES = -IC:/Users/ayakb/OneDrive/Desktop/DS_wet2_Winter_2026_01/. -IC:/Users/ayakb/OneDrive/Desktop/DS_wet2_Winter_2026_01/tests
   OBJECT_DIR = CMakeFiles\DS_wet2_Winter_2026_01.dir
@@ -85,7 +106,7 @@ build CMakeFiles/DS_wet2_Winter_2026_01.dir/AVL.cpp.obj: CXX_COMPILER__DS_wet2_W
 #############################################
 # Link the executable DS_wet2_Winter_2026_01.exe
 
-build DS_wet2_Winter_2026_01.exe: CXX_EXECUTABLE_LINKER__DS_wet2_Winter_2026_01_Debug CMakeFiles/DS_wet2_Winter_2026_01.dir/tests/Dynamic_array.cpp.obj CMakeFiles/DS_wet2_Winter_2026_01.dir/Huntech26a2.cpp.obj CMakeFiles/DS_wet2_Winter_2026_01.dir/main26a2.cpp.obj CMakeFiles/DS_wet2_Winter_2026_01.dir/AVL.cpp.obj
+build DS_wet2_Winter_2026_01.exe: CXX_EXECUTABLE_LINKER__DS_wet2_Winter_2026_01_Debug CMakeFiles/DS_wet2_Winter_2026_01.dir/Huntech26a2.cpp.obj CMakeFiles/DS_wet2_Winter_2026_01.dir/Dynamic_array.cpp.obj CMakeFiles/DS_wet2_Winter_2026_01.dir/Hunter.cpp.obj CMakeFiles/DS_wet2_Winter_2026_01.dir/tests.cpp.obj CMakeFiles/DS_wet2_Winter_2026_01.dir/main26a2.cpp.obj CMakeFiles/DS_wet2_Winter_2026_01.dir/hunterGroup.cpp.obj CMakeFiles/DS_wet2_Winter_2026_01.dir/SortedGroups.cpp.obj
   FLAGS = -g
   LINK_LIBRARIES = -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
   OBJECT_DIR = CMakeFiles\DS_wet2_Winter_2026_01.dir
